@@ -24,7 +24,7 @@ export default function Navbar({
       <div className="click-capture d-lg-none" onClick={onCloseMenu} aria-hidden="true" />
 
       <nav id="scrollspy" className={`navbar navbar-desctop ${isFixed ? 'fixed' : ''}`}>
-        <div className="d-flex align-items-center position-relative w-100">
+        <div className="d-flex align-items-center position-relative w-100 navbar-inner">
           <a
             className="navbar-brand"
             href="#home"

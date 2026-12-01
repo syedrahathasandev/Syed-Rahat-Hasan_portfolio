@@ -364,6 +364,12 @@ a.text-body:hover { text-decoration: none; color: #000 !important; }
   margin-top: 0;
 }
 
+.navbar-inner {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .navbar-brand,
 .brand {
   font-family: 'swanseabold', sans-serif;
@@ -374,17 +380,16 @@ a.text-body:hover { text-decoration: none; color: #000 !important; }
 }
 
 .navbar-brand {
-  position: absolute;
-  margin-right: 4rem;
+  position: relative;
+  margin-right: 3.5rem;
+  flex-shrink: 0;
 }
 
-@media (max-width: 1550px) {
-  .navbar-brand {
-    position: relative;
-  }
-  .navbar .container {
-    margin: 0;
-  }
+.navbar .container {
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
 }
 
 .navbar ul {
