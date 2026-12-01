@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
+import BrandLogo from './BrandLogo';
 import SocialIcons from './SocialIcons';
 
 const Footer = forwardRef(function Footer(
@@ -62,12 +63,13 @@ const Footer = forwardRef(function Footer(
             <a
               className="brand"
               href="#home"
+              aria-label={`${PROFILE.fullName} — Back to top`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home');
               }}
             >
-              {PROFILE.brand}
+              <BrandLogo />
             </a>
             <p className="size-sm footer-fullname">{PROFILE.fullName}</p>
 

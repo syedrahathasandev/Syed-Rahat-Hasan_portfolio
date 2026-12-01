@@ -372,11 +372,37 @@ a.text-body:hover { text-decoration: none; color: #000 !important; }
 
 .navbar-brand,
 .brand {
+  display: inline-flex;
+  align-items: center;
   font-family: 'swanseabold', sans-serif;
-  font-size: 1.775rem;
+  font-size: 1.5rem;
   color: #000;
   padding: 0;
-  line-height: 1.1;
+  line-height: 1;
+}
+
+.brand-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-logo-mark {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.navbar-brand:hover .brand-logo-mark,
+.brand:hover .brand-logo-mark {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.brand-logo-text {
+  font-family: 'swanseabold', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  color: #000;
 }
 
 .navbar-brand {

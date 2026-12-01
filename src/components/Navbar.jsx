@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
+import BrandLogo from './BrandLogo';
 import SocialIcons from './SocialIcons';
 
 export default function Navbar({
@@ -28,12 +29,13 @@ export default function Navbar({
           <a
             className="navbar-brand"
             href="#home"
+            aria-label={`${PROFILE.fullName} — Home`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('home');
             }}
           >
-            {PROFILE.brand}
+            <BrandLogo />
           </a>
 
           <div className="container">
