@@ -21,7 +21,7 @@ export default function App() {
 
   const footerRef = useRef(null);
   const sectionIds = useMemo(() => NAV_LINKS.map((item) => item.id), []);
-  const { scrollY, isNavbarFixed, activeSection } = useScrollState(sectionIds);
+  const { scrollY, isNavbarFixed, activeSection, selectSection } = useScrollState(sectionIds);
 
   const copy = SITE_COPY[language];
 
@@ -54,12 +54,16 @@ export default function App() {
     };
   }, []);
 
-  const handleNavigate = useCallback((id) => {
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
+  const handleNavigate = useCallback(
+    (id) => {
+      const target = document.getElementById(id);
+      if (target) {
+        selectSection(id);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [selectSection]
+  );
 
   return (
     <>
