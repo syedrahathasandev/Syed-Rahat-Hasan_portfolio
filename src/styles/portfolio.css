@@ -2622,6 +2622,10 @@ footer {
   border-top-color: #E82E31;
 }
 
+.compact-theme-teal {
+  border-top-color: #0f5257;
+}
+
 .compact-shot-body {
   width: 100%;
   aspect-ratio: 16 / 10.5;
