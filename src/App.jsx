@@ -15,7 +15,7 @@ import { useScrollState } from './hooks/useScrollState';
 export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [language, setLanguage] = useState('Eng');
+  const language = 'Eng';
   const [modalItem, setModalItem] = useState(null);
   const [footerMargin, setFooterMargin] = useState(0);
 
@@ -23,7 +23,7 @@ export default function App() {
   const sectionIds = useMemo(() => NAV_LINKS.map((item) => item.id), []);
   const { scrollY, isNavbarFixed, activeSection } = useScrollState(sectionIds);
 
-  const copy = SITE_COPY[language] || SITE_COPY.Eng;
+  const copy = SITE_COPY[language];
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsLoaded(true), 220);
@@ -41,8 +41,18 @@ export default function App() {
 
     updateFooterSpace();
     window.addEventListener('resize', updateFooterSpace);
-    return () => window.removeEventListener('resize', updateFooterSpace);
-  }, [language]);
+
+    let observer;
+    if (typeof ResizeObserver !== 'undefined' && footerRef.current) {
+      observer = new ResizeObserver(updateFooterSpace);
+      observer.observe(footerRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', updateFooterSpace);
+      if (observer) observer.disconnect();
+    };
+  }, []);
 
   const handleNavigate = useCallback((id) => {
     const target = document.getElementById(id);
@@ -67,7 +77,6 @@ export default function App() {
         onOpenMenu={() => setIsMenuOpen(true)}
         onCloseMenu={() => setIsMenuOpen(false)}
         language={language}
-        onChangeLanguage={setLanguage}
         onNavigate={handleNavigate}
         copyright={copy.copyright}
         rights={copy.rights}
@@ -93,7 +102,6 @@ export default function App() {
         ref={footerRef}
         activeSection={activeSection}
         language={language}
-        onChangeLanguage={setLanguage}
         onNavigate={handleNavigate}
         copy={copy}
       />

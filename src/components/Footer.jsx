@@ -8,20 +8,49 @@ const Footer = forwardRef(function Footer(
 ) {
   const [email, setEmail] = useState('');
   const [subMessage, setSubMessage] = useState('');
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed) {
-      setSubMessage('Please enter a value');
+      setSubMessage('Please enter your email address.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setSubMessage('Please enter a real email address');
+      setSubMessage('Please enter a valid email address.');
       return;
     }
-    setSubMessage('Awesome! We have sent you a confirmation email');
-    setEmail('');
+
+    setIsSending(true);
+    setSubMessage('Submitting...');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: trimmed,
+          _subject: 'New Portfolio Newsletter Subscriber',
+          message: `Newsletter subscription request from ${trimmed}`,
+          _replyto: trimmed,
+          _captcha: 'false',
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === false || data.success === 'false') {
+        throw new Error('Subscription could not be sent.');
+      }
+      setSubMessage('Subscribed! Thank you for joining.');
+      setEmail('');
+    } catch {
+      setSubMessage('Could not subscribe right now. Please try the Contact form above.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -98,8 +127,8 @@ const Footer = forwardRef(function Footer(
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <div className="input-group-append">
-                  <button className="btn" type="submit">
-                    Go
+                  <button className="btn" type="submit" disabled={isSending}>
+                    {isSending ? '...' : 'Go'}
                   </button>
                 </div>
               </div>

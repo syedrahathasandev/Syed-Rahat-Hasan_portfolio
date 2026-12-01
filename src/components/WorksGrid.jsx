@@ -197,7 +197,7 @@ export default function WorksGrid({ copy, onSelectProject }) {
         <div
           className="floating-row-preview d-none d-lg-block"
           style={{
-            left: `${Math.min(pointerPos.x + 28, window.innerWidth - 360)}px`,
+            left: `${Math.max(16, Math.min(pointerPos.x + 28, window.innerWidth - 360))}px`,
             top: `${Math.max(24, Math.min(pointerPos.y - 110, window.innerHeight - 250))}px`,
           }}
           aria-hidden="true"

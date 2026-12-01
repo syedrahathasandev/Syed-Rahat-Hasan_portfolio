@@ -1064,22 +1064,47 @@ main {
 
 .testimonials-carousel {
   position: relative;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 992px) {
+  .testimonials-carousel {
+    padding-bottom: 0;
+  }
 }
 
 .testimonials-carousel .owl-prev {
   transform: none;
-  top: 0;
-  left: auto;
-  right: 3.75rem;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: auto;
   background: #f6f6f6 !important;
   margin-right: 15px;
 }
 
 .testimonials-carousel .owl-next {
   transform: none;
-  top: 0;
-  right: 0;
+  top: auto;
+  bottom: 0;
+  left: 4.5rem;
+  right: auto;
   background: #f6f6f6 !important;
+}
+
+@media (min-width: 992px) {
+  .testimonials-carousel .owl-prev {
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: 3.75rem;
+  }
+  .testimonials-carousel .owl-next {
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: 0;
+  }
 }
 
 .testimonials-carousel .owl-prev:hover,

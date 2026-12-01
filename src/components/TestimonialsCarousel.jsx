@@ -44,13 +44,13 @@ export default function TestimonialsCarousel({ copy }) {
             <div className="testimonials-carousel">
               <div key={activeIndex} className="slide-fade">
                 <div className="row align-items-center mx-0">
-                  <Reveal variant="blur" className="col-lg-6 col-xl-auto px-0 mr-xl-4">
+                  <div className="col-lg-6 col-xl-auto px-0 mr-xl-4">
                     <img
                       alt={`${current.name}, ${current.company}`}
                       className="w-100 testimonial-portrait"
                       src={current.image}
                     />
-                  </Reveal>
+                  </div>
                   <div className="col-lg-6 col-xl-5 offset-xl-1 px-0 pl-lg-30px pl-xl-0 mt-5 mt-lg-0">
                     <div className="quote mb-5">
                       <img alt="" src="/img/quote.png" />
