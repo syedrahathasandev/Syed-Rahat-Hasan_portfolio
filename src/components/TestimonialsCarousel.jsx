@@ -27,8 +27,8 @@ export default function TestimonialsCarousel({ copy }) {
     <section id="testimonials" className="section pb-0">
       <div className="container">
         <div className="row align-items-center mx-0">
-          <div className="col-md-6 col-lg-4 col-xl-3 z-index-2 px-0 mb-5 mb-md-0">
-            <div className="px-0 offset-lg-5 offset-xl-0">
+          <div className="col-md-6 col-lg-4 col-xl-3 z-index-2 px-0 mb-4 mb-md-0">
+            <div className="px-0">
               <Reveal variant="fade-right" as="h2" className="testimonials-title my-0 wide-lg">
                 {copy.testimonialsPre}
                 <span className="text-primary">
@@ -40,7 +40,7 @@ export default function TestimonialsCarousel({ copy }) {
             </div>
           </div>
 
-          <div className="col-md-6 col-lg-8 col-xl-9 px-0">
+          <div className="col-md-6 col-lg-8 col-xl-9 px-0 pl-md-30px">
             <div className="testimonials-carousel">
               <div key={activeIndex} className="slide-fade">
                 <div className="row align-items-center mx-0">
