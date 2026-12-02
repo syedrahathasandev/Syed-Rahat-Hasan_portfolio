@@ -1442,6 +1442,20 @@ footer {
   gap: 0.12rem;
 }
 
+.footer-info-item a {
+  overflow-wrap: anywhere;
+}
+
+.js-subscribe-form .form-control {
+  min-width: 0;
+}
+
+@media (max-width: 575px) {
+  .js-subscribe-form .btn {
+    padding: 1.05em 1.4em !important;
+  }
+}
+
 .footer-heading-label {
   display: block;
   font-family: 'swanseabold', sans-serif;
@@ -2553,6 +2567,12 @@ footer {
 .more-work-hint {
   font-size: 0.75rem;
   color: #888;
+}
+
+@media (max-width: 991px), (hover: none) {
+  .more-work-hint {
+    display: none;
+  }
 }
 
 .more-work-list {
